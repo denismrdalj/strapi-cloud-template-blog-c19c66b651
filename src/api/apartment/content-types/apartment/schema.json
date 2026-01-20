@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "apartments",
+  "info": {
+    "singularName": "apartment",
+    "pluralName": "apartments",
+    "displayName": "Apartments"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid"
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "price_per_night": {
+      "type": "decimal"
+    },
+    "gallery": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "guests": {
+      "type": "integer"
+    },
+    "location": {
+      "type": "string"
+    },
+    "features": {
+      "type": "component",
+      "component": "shared.features",
+      "repeatable": true
+    },
+    "is_active": {
+      "type": "boolean"
+    },
+    "availability": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::availability.availability",
+      "inversedBy": "apartments"
+    }
+  }
+}
